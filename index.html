@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestBridge - الجسر العالمي للاستثمار الذكي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Arial', sans-serif;
+        line-height: 1.6;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+    }
+
+    .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0V7.23C0,65.52,268.63,112.77,600,112.77S1200,65.52,1200,7.23V0Z" fill="%23ffffff" fill-opacity="0.1"></path></svg>') repeat-x;
+        animation: wave 3s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(-50px); }
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-content p {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 3rem;
+        opacity: 0.8;
+        animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        color: #fff;
+        padding: 1rem 2rem;
+        text-decoration: none;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        animation: fadeInUp 1s ease-out 0.9s both;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+    }
+
+    /* Sections */
+    .section {
+        padding: 5rem 0;
+        position: relative;
+    }
+
+    .section:nth-child(even) {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .section h2 {
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 3rem;
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Problem Section */
+    .problems {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .problem-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        color: #fff;
+    }
+
+    .problem-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .problem-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .problem-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #fff;
+    }
+
+    /* Solution Section */
+    .solution-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .feature-card {
+        background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+        backdrop-filter: blur(15px);
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.2);
+        transition: all 0.3s ease;
+        color: #fff;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Revenue Section */
+    .revenue-streams {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .revenue-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        transition: all 0.3s ease;
+    }
+
+    .revenue-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .revenue-percentage {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #4ecdc4;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Numbers Section */
+    .numbers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .number-card {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        transition: all 0.3s ease;
+    }
+
+    .number-card:hover {
+        transform: scale(1.05);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .number {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #4ecdc4;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Timeline */
+    .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 3rem auto;
+    }
+
+    .timeline::after {
+        content: '';
+        position: absolute;
+        width: 4px;
+        background: linear-gradient(to bottom, #4ecdc4, #ff6b6b);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -2px;
+        border-radius: 2px;
+    }
+
+    .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        background-color: inherit;
+        width: 50%;
+    }
+
+    .timeline-item::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        right: -10px;
+        background: #4ecdc4;
+        border: 4px solid #fff;
+        top: 15px;
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    .left {
+        left: 0;
+    }
+
+    .right {
+        left: 50%;
+    }
+
+    .right::after {
+        left: -10px;
+    }
+
+    .timeline-content {
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        position: relative;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+    }
+
+    /* CTA Section */
+    .final-cta {
+        text-align: center;
+        padding: 5rem 0;
+        background: linear-gradient(45deg, rgba(255,107,107,0.3), rgba(78,205,196,0.3));
+    }
+
+    .final-cta h2 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: #fff;
+    }
+
+    .final-cta p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        color: #fff;
+        opacity: 0.9;
+    }
+
+    .price-tag {
+        display: inline-block;
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        color: #fff;
+        padding: 1rem 2rem;
+        margin: 1rem;
+        border-radius: 15px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .original-price {
+        text-decoration: line-through;
+        opacity: 0.7;
+        font-size: 1.2rem;
+    }
+
+    .contact-info {
+        margin-top: 2rem;
+        color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2.5rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+        }
+        
+        .nav-links {
+            display: none;
+        }
+        
+        .timeline::after {
+            left: 31px;
+        }
+        
+        .timeline-item {
+            width: 100%;
+            padding-left: 70px;
+            padding-right: 25px;
+        }
+        
+        .timeline-item::before {
+            left: 60px;
+            border: medium solid white;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent white transparent transparent;
+        }
+        
+        .left::after, .right::after {
+            left: 21px;
+        }
+        
+        .right {
+            left: 0%;
+        }
+    }
+
+    /* Animations */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Floating Elements */
+    .floating {
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+        0% { transform: translate(0, 0px); }
+        50% { transform: translate(0, -10px); }
+        100% { transform: translate(0, -0px); }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(45deg, #4ecdc4, #ff6b6b);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="container nav">
+            <div class="logo">🌉 InvestBridge</div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#problem">المشكلة</a></li>
+                <li><a href="#solution">الحل</a></li>
+                <li><a href="#revenue">الإيرادات</a></li>
+                <li><a href="#numbers">الأرقام</a></li>
+                <li><a href="#contact">التواصل</a></li>
+            </ul>
+        </nav>
+    </header>
+
+```
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container hero-content">
+        <h1 class="floating">InvestBridge</h1>
+        <p>الجسر العالمي للاستثمار الذكي</p>
+        <div class="hero-subtitle">
+            حيث يلتقي المستثمرون من كل مكان مع الفرص العالمية
+        </div>
+        <a href="#contact" class="cta-button">🚀 احصل على المشروع الآن</a>
+    </div>
+</section>
+
+<!-- Problem Section -->
+<section id="problem" class="section">
+    <div class="container">
+        <h2 class="fade-in">🎯 المشكلة التي نحلها</h2>
+        <div class="problems">
+            <div class="problem-card fade-in floating">
+                <div class="problem-icon">🌍</div>
+                <h3>الحاجز الجغرافي</h3>
+                <p>منصات الاستثمار الكبرى محظورة في العديد من الدول، مما يحرم ملايين المستثمرين من الفرص العالمية</p>
+            </div>
+            <div class="problem-card fade-in floating">
+                <div class="problem-icon">🗣️</div>
+                <h3>حاجز اللغة</h3>
+                <p>معظم المنصات باللغة الإنجليزية فقط، مما يجعل الاستثمار صعباً لغير الناطقين بها</p>
+            </div>
+            <div class="problem-card fade-in floating">
+                <div class="problem-icon">⚖️</div>
+                <h3>الحاجز القانوني</h3>
+                <p>قوانين معقدة ومختلفة لكل دولة تجعل المستثمرين يترددون في البدء</p>
+            </div>
+            <div class="problem-card fade-in floating">
+                <div class="problem-icon">🧠</div>
+                <h3>حاجز المعرفة</h3>
+                <p>نقص التعليم الاستثماري المحلي والمخصص لكل منطقة</p>
+            </div>
+            <div class="problem-card fade-in floating">
+                <div class="problem-icon">💻</div>
+                <h3>حاجز التقنية</h3>
+                <p>واجهات معقدة تربك المبتدئين وتمنعهم من البدء في الاستثمار</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Solution Section -->
+<section id="solution" class="section">
+    <div class="container">
+        <h2 class="fade-in">💡 الحل: InvestBridge</h2>
+        <div class="solution-features">
+            <div class="feature-card fade-in floating">
+                <div class="feature-icon">🔗</div>
+                <h3>الربط الذكي</h3>
+                <p>اتصال مباشر مع أكبر المنصات العالمية مثل Robinhood و eToro مع واجهة موحدة</p>
+            </div>
+            <div class="feature-card fade-in floating">
+                <div class="feature-icon">📚</div>
+                <h3>التبسيط القانوني</h3>
+                <p>دليل شامل لقوانين كل دولة مع حاسبات ضرائب آلية ونماذج قانونية جاهزة</p>
+            </div>
+            <div class="feature-card fade-in floating">
+                <div class="feature-icon">🎓</div>
+                <h3>التعليم المخصص</h3>
+                <p>دروس حسب مستوى كل مستثمر مع محاكاة آمنة واستراتيجيات محلية</p>
+            </div>
+            <div class="feature-card fade-in floating">
+                <div class="feature-icon">🌐</div>
+                <h3>الدعم متعدد اللغات</h3>
+                <p>دعم 25+ لغة مع خدمة عملاء 24/7 ومجتمع مستثمرين محلي</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Revenue Section -->
+<section id="revenue" class="section">
+    <div class="container">
+        <h2 class="fade-in">💰 نموذج الإيرادات</h2>
+        <div class="revenue-streams">
+            <div class="revenue-card fade-in floating">
+                <div class="revenue-percentage">60%</div>
+                <h3>عمولات الإحالة</h3>
+                <p>0.5-2% من كل استثمار عبر المنصة مع شراكات مع المنصات الكبرى</p>
+            </div>
+            <div class="revenue-card fade-in floating">
+                <div class="revenue-percentage">25%</div>
+                <h3>اشتراكات التعليم</h3>
+                <p>من $9.99 إلى $99.99 شهرياً حسب مستوى الخدمة</p>
+            </div>
+            <div class="revenue-card fade-in floating">
+                <div class="revenue-percentage">10%</div>
+                <h3>الاستشارات القانونية</h3>
+                <p>من $50 إلى $200 للجلسة الواحدة</p>
+            </div>
+            <div class="revenue-card fade-in floating">
+                <div class="revenue-percentage">5%</div>
+                <h3>الإعلانات المستهدفة</h3>
+                <p>إعلانات شركات مالية ومنتجات استثمارية</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Numbers Section -->
+<section id="numbers" class="section">
+    <div class="container">
+        <h2 class="fade-in">📈 الأرقام المتوقعة</h2>
+        <div class="numbers">
+            <div class="number-card fade-in floating">
+                <div class="number">$2.5M</div>
+                <p>إيرادات السنة الأولى</p>
+            </div>
+            <div class="number-card fade-in floating">
+                <div class="number">$50M</div>
+                <p>إيرادات السنة الثالثة</p>
+            </div>
+            <div class="number-card fade-in floating">
+                <div class="number">$500M</div>
+                <p>إيرادات السنة الخامسة</p>
+            </div>
+            <div class="number-card fade-in floating">
+                <div class="number">10M+</div>
+                <p>مستخدم متوقع</p>
+            </div>
+            <div class="number-card fade-in floating">
+                <div class="number">$5B</div>
+                <p>القيمة المتوقعة للمشروع</p>
+            </div>
+            <div class="number-card fade-in floating">
+                <div class="number">50+</div>
+                <p>دولة مستهدفة</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline Section -->
+<section class="section">
+    <div class="container">
+        <h2 class="fade-in">🚀 خطة التنفيذ</h2>
+        <div class="timeline">
+            <div class="timeline-item left fade-in">
+                <div class="timeline-content">
+                    <h3>المرحلة الأولى (6 أشهر)</h3>
+                    <p>تطوير الموقع والتطبيق، شراكات مع 5 منصات كبرى، إطلاق في 3 دول</p>
+                </div>
+            </div>
+            <div class="timeline-item right fade-in">
+                <div class="timeline-content">
+                    <h3>المرحلة الثانية (12 شهر)</h3>
+                    <p>توسيع لـ 15 دولة، إضافة 10 منصات جديدة، خدمات التعليم المتقدمة</p>
+                </div>
+            </div>
+            <div class="timeline-item left fade-in">
+                <div class="timeline-content">
+                    <h3>المرحلة الثالثة (24 شهر)</h3>
+                    <p>وصول عالمي 50+ دولة، شراكة مع 25+ منصة، خدمات مؤسسية</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section id="contact" class="final-cta">
+    <div class="container">
+        <h2 class="fade-in">🎯 فرصة استثمارية لا تُفوَّت!</h2>
+        <p class="fade-in">كن جزءاً من ثورة الاستثمار العالمي</p>
+        
+        <div class="fade-in">
+            <div class="price-tag">
+                <div class="original-price">$75,000</div>
+                <div>$60,000</div>
+                <div style="font-size: 1rem; margin-top: 0.5rem;">عرض محدود لأول 3 مشترين</div>
+            </div>
+        </div>
+
+        <div class="contact-info fade-in">
+            <h3>📞 للتواصل والحصول على المشروع:</h3>
+            <p><strong>📧 البريد الإلكتروني:</strong> contact@investbridge-project.com</p>
+            <p><strong>📱 واتساب:</strong> +1234567890</p>
+            <p><strong>💬 تليجرام:</strong> @InvestBridgeProject</p>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <a href="mailto:contact@investbridge-project.com" class="cta-button floating">
+                💰 اشتري المشروع الآن
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Fade in animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Add some interactive effects
+    document.querySelectorAll('.problem-card, .feature-card, .revenue-card, .number-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+
+    // Counter animation for numbers
+    function animateCounter(element, target) {
+        let current = 0;
+        const increment = target / 100;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                element.textContent = target;
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(current);
+            }
+        }, 20);
+    }
+
+    // Trigger counter animations when numbers section is visible
+    const numbersObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const numberElements = entry.target.querySelectorAll('.number');
+                numberElements.forEach(el => {
+                    const text = el.textContent;
+                    const number = parseInt(text.replace(/[^0-9]/g, ''));
+                    if (number && !el.classList.contains('animated')) {
+                        el.classList.add('animated');
+                        animateCounter(el, number);
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const numbersSection = document.querySelector('#numbers');
+    if (numbersSection) {
+        numbersObserver.observe(numbersSection);
+    }
+
+    // Add parallax effect to hero section
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const parallax = document.querySelector('.hero');
+        const speed = scrolled * 0.5;
+        if (parallax) {
+            parallax.style.transform = `translateY(${speed}px)`;
+        }
+    });
+
+    // Add floating animation delay to cards
+    document.querySelectorAll('.floating').forEach((el, index) => {
+        el.style.animationDelay = `${index * 0.2}s`;
+    });
+
+    // Header background change on scroll
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('.header');
+        if (window.scrollY > 100) {
+            header.style.background = 'rgba(255, 255, 255, 0.2)';
+        } else {
+            header.style.background = 'rgba(255, 255, 255, 0.1)';
+        }
+    });
+</script>
+```
+
+</body>
+</html>
